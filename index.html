@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PickleDayo Workshop</title>
+  <meta name="description" content="PickleDayo Workshop — a small, cozy corner of the internet for games, art and odd little projects.">
+
+  <!--
+    Basic security: only allow files from this site, plus Google Fonts.
+    If you later add a script or service from another site, add its address here.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Fonts: Gaegu (hand-drawn) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--
+    Hand-drawn effect filters (used by style.css).
+    "rough" makes edges wobbly like crayon; "chalk" adds a grainy chalk texture.
+  -->
+  <svg class="svg-filters" aria-hidden="true" focusable="false">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="3" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="chalk">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="8" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="grainAlpha"/>
+      <feComposite in="shape" in2="grainAlpha" operator="in"/>
+    </filter>
+  </svg>
+
+  <!-- ========== TOP BAR ========== -->
+  <header class="topbar">
+    <!-- Logo: replace images/logo.png to change it -->
+    <a href="#home" class="logo">
+      <img src="images/logo.png" alt="PickleDayo" width="547" height="222">
+      <span>Workshop</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#projects">Projects</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <!-- blue crayon line that grows as you scroll down the page -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+
+    <!-- ========== HOME (first screen) ========== -->
+    <section id="home" class="hero">
+
+      <!--
+        BACKGROUND ARTWORK
+        Replace the placeholder <div> below with your own background, for example:
+        <img class="hero-bg" src="images/background.png" alt="">
+      -->
+      <img class="hero-bg" src="images/background.png" alt="Background Forest.">
+
+      <!--
+        GIF
+        Replace the placeholder <div> below with your own GIF, for example:
+        <img class="hero-gif" src="images/character.gif" alt="Describe your GIF here">
+      -->
+      <img class="hero-gif" src="images/character.gif" alt="Describe your GIF here">
+
+      <!-- Blue curvy panel with the main UI -->
+      <div class="hero-panel">
+        <div class="chalk-box title-box">
+          <p class="eyebrow">hello there, welcome in!</p>
+          <h1>PickleDayo<br>Workshop</h1>
+        </div>
+
+        <div class="chalk-box menu-box">
+          <p>
+            PickleDayo Workshop is my little creative exploration zone. I make games,
+            drawings, stories and experiments — mostly for fun n' entertainment,
+            sometimes for school, always with huge mess!
+          </p>
+          <div class="menu-buttons">
+            <a href="#projects" class="btn">Projects</a>
+            <a href="#gallery" class="btn">Gallery</a>
+            <a href="#blog" class="btn">Blog</a>
+            <a href="#about" class="btn">About Me</a>
+            <a href="#contact" class="btn">Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ME ========== -->
+    <section id="about" class="section about">
+      <!--
+        ABOUT PHOTO
+        Replace the placeholder <div> below with your own picture, for example:
+        <img class="about-photo" src="images/me.jpg" alt="Photo of me">
+      -->
+      <div class="about-photo slot">
+         <img class="about-photo" src="images/me.png" alt="Photo of me">
+      </div>
+
+      <div class="about-text">
+        <h2 class="section-title">About Me</h2>
+        <p>
+         Hi! I’m Dayo, an Indonesian art student sharing my artwork, design projects, creative experiments, and study journey.
+        </p>
+        <ul class="tags">
+          <li>Game making</li>
+          <li>Drawing</li>
+          <li>Visual design</li>
+          <li>Storytelling</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="section">
+      <h2 class="section-title">Projects</h2>
+
+      <!--
+        HOW TO EDIT A PROJECT CARD
+        - To add a project: copy one <article class="card">…</article> block and change the text.
+        - To add an image: replace the placeholder <div class="card-img slot">…</div> with
+          <img class="card-img" src="images/project-1.jpg" alt="Short description of the image">
+        - Put the project's real link in href="…" (instead of "#").
+      -->
+      <div class="cards">
+
+        <article class="card">
+          <img class="card-img" src="images/project-1.png" alt="Kemono Friend: Lost Day (fan-game)" loading="lazy">
+          <div class="card-body">
+            <span class="tag">Game</span>
+            <h3>Kemono Friend: Lost Day (fan-game)</h3>
+            <p>An abandoned visual novel project started in September 2025, featuring Serval, Caracal, and Sand Cat! Although development has stopped, I'm sharing what I've made, i've used ROBLOX and "Steven Visual Novel Engine" all right reserve to Kemono Friends franchise.</p>
+            <a href="https://www.roblox.com/games/102448533412230/Kemono-Friends-Lost-Day" class="card-link">Take a look →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/project-2.gif" alt="Prototype Nippon Club game" loading="lazy">
+          <div class="card-body">
+            <span class="tag">Game</span>
+            <h3>Prototype Nippon Club game</h3>
+            <p>A prototype work in progress, i've used Strawberries777 (crysenley) from DeviantArt! love the base :D.</p>
+            <a href="#" class="card-link">Not Avaiable yet!</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/project-3.png" alt="Nippon Club Visual Novel" loading="lazy">
+          <div class="card-body">
+            <span class="tag">Game</span>
+            <h3>Nippon Club Visual Novel</h3>
+            <p>A short visual novel project that i will be uploading to itch.io later once done! stay tuned!</p>
+            <a href="#" class="card-link">Not Avaiable yet!</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========== GALLERY ========== -->
+    <section id="gallery" class="section">
+      <h2 class="section-title">Gallery</h2>
+
+      <!--
+        HOW TO EDIT THE GALLERY
+        Each artwork shows in full at its own shape (no cropping) and they stack in columns.
+        - To add artwork: copy one <img class="gallery-item" …> line and change the file name.
+        - alt="…" is a short description of the artwork (read aloud for blind visitors).
+      -->
+      <div class="gallery">
+        <img class="gallery-item" src="images/art1.png" width="1600" height="1008" alt="Artwork 1" loading="lazy">
+        <img class="gallery-item" src="images/art2.png" width="1592" height="2147" alt="Artwork 2" loading="lazy">
+        <img class="gallery-item" src="images/art3.png" width="1200" height="1697" alt="Artwork 3" loading="lazy">
+        <img class="gallery-item" src="images/art4.gif" width="400" height="225" alt="Artwork 4" loading="lazy">
+        <img class="gallery-item" src="images/art5.png" width="1200" height="1200" alt="Artwork 5" loading="lazy">
+        <img class="gallery-item" src="images/art6.png" width="900" height="2154" alt="Artwork 6" loading="lazy">
+      </div>
+    </section>
+
+    <!-- ========== BLOG ========== -->
+    <section id="blog" class="section">
+      <h2 class="section-title">Blog</h2>
+
+      <!--
+        Blog posts are NOT written here.
+        Open  posts.js  to add a new post — the instructions are at the top of that file.
+      -->
+      <div class="posts" id="posts"></div>
+      <button class="btn btn-blue more-posts" id="more-posts" type="button" hidden>Show older posts</button>
+    </section>
+
+  </main>
+
+  <!-- ========== CONTACT / FOOTER ========== -->
+  <footer id="contact" class="footer">
+    <div class="footer-inner">
+      <h2 class="footer-title">Contact</h2>
+      <p class="footer-big">Want to make something together?</p>
+      <a href="mailto:pickledayo0@gmail.com" class="btn btn-sun">pickledayo0@gmail.com</a>
+      <!--
+        Put your real profile links in href="…".
+        For links to other websites, keep target="_blank" together with rel="noopener noreferrer".
+      -->
+      <div class="footer-links">
+        <a href="https://www.instagram.com/pickledayo?xtok=cXlhZzRjZ2hneDNh&utm_source=qr">Instagram</a>
+        <a href="https://www.youtube.com/@PickleDayo2">YouTube</a>
+        <a href="https://pickledayo.itch.io">itch.io</a>
+      </div>
+      <p class="footer-note">© <span id="year"></span> PickleDayo Workshop · made with snacks and patience</p>
+    </div>
+  </footer>
+
+  <!--
+    BACKGROUND MUSIC
+    Put your music file at  music/background.mp3  (a "music" folder next to index.html),
+    or change the src below to match your file name.
+  -->
+  <audio id="bg-music" src="music/background.mp3" loop preload="none"></audio>
+
+  <!-- Sound on/off button (music + sound effects). Starts OFF. -->
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on">
+    <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <script src="posts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
