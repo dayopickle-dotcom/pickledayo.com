@@ -191,14 +191,27 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 onScroll();
 
-// 5. Sound: background music + small sound effects
-//    Sound starts OFF. The button in the corner turns it on/off,
-//    and the choice is remembered for next time.
+// 5. Sound
+//    - Click & hover sound effects are always on (they work on every device).
+//    - Background music starts OFF; the button in the corner turns ONLY the music on/off,
+//      and the choice is remembered for next time.
 const music = document.getElementById("bg-music");
 const soundButton = document.getElementById("sound-toggle");
 const MUSIC_VOLUME = 0.35;    // 0 = silent, 1 = full volume
-let soundOn = false;
+const SFX_ON = true;          // set to false to turn off all click/hover sounds
+let soundOn = false;          // music on/off
 let audioCtx = null;
+
+// Browsers only allow sound after the first click/tap/key press,
+// so the sound system is "unlocked" then. Hover sounds work after that.
+function unlockAudio() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+  if (!audioCtx) audioCtx = new AudioContextClass();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+window.addEventListener("pointerdown", unlockAudio);
+window.addEventListener("keydown", unlockAudio);
 
 function loadSoundSetting() {
   try { return localStorage.getItem("pickledayo-sound") === "on"; }
@@ -211,11 +224,7 @@ function saveSoundSetting(on) {
 
 // Sound effects are made with the Web Audio API, so no sound files are needed.
 function playBlip(type) {
-  if (!soundOn) return;
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) return;
-  if (!audioCtx) audioCtx = new AudioContextClass();
-  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (!SFX_ON || !audioCtx || audioCtx.state !== "running") return;
 
   const now = audioCtx.currentTime;
   const osc = audioCtx.createOscillator();
@@ -256,7 +265,7 @@ function setSound(on) {
   saveSoundSetting(on);
   if (soundButton) {
     soundButton.setAttribute("aria-pressed", String(on));
-    soundButton.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+    soundButton.setAttribute("aria-label", on ? "Turn music off" : "Turn music on");
   }
   if (on) playMusic();
   else if (music) music.pause();
@@ -299,7 +308,7 @@ const SPARK_COUNT = 12;   // more = bigger burst
 
 document.addEventListener("click", (e) => {
   playBlip("click");
-  if (reduceMotion || e.detail === 0) return;   // e.detail 0 = keyboard "click"
+  if (e.detail === 0) return;   // e.detail 0 = keyboard "click" (no mouse position)
 
   // expanding crayon ring
   const ring = document.createElement("span");
@@ -329,7 +338,7 @@ document.addEventListener("click", (e) => {
 });
 
 // Mouse trail: little crayon dots follow the mouse (mouse only, not on phones)
-if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+if (window.matchMedia("(hover: hover)").matches) {
   let lastTrail = 0;
   let colorIndex = 0;
 

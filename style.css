@@ -64,6 +64,20 @@ a { color: inherit; }
 
 img { max-width: 100%; display: block; }
 
+/* ---------- Scrollbar: blue so it stands out on the yellow page ---------- */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: var(--paper-light); }
+::-webkit-scrollbar-thumb {
+  background: var(--blue);
+  border: 3px solid var(--paper-light);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--blue-dark); }
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: var(--blue) var(--paper-light); }
+}
+
 /* Hide the filter definitions (they still work) */
 .svg-filters { position: absolute; width: 0; height: 0; }
 
@@ -939,12 +953,17 @@ img { max-width: 100%; display: block; }
   .gallery-item { margin-bottom: 0.9rem; }
 }
 
-/* ---------- Respect "reduce motion" setting ---------- */
+/* ---------- "Reduce motion" setting ----------
+   Some computers have animations turned down in their settings
+   (Windows: Settings → Accessibility → Visual effects → Animation effects).
+   Click, hover and scroll-in effects still play everywhere; only the
+   constant floating/spinning and the background scroll-movement are calmed. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; translate: 0 0; scale: 1; }
+  .slot-gif,
+  .about-photo,
+  .section::before,
+  .sound-toggle[aria-pressed="true"] svg { animation: none; }
+  .hero-bg,
+  .hero-gif { transform: none; }
 }

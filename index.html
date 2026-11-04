@@ -19,6 +19,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 
+  <!-- Tab icon: replace favicon.png (next to this file) with any square image to change it -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -239,8 +243,8 @@
   -->
   <audio id="bg-music" src="music/background.mp3" loop preload="none"></audio>
 
-  <!-- Sound on/off button (music + sound effects). Starts OFF. -->
-  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on">
+  <!-- Music on/off button (background music only). Starts OFF. -->
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn music on">
     <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
