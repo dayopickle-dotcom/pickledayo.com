@@ -1,7 +1,6 @@
 // PickleDayo Workshop — small bits of interactivity
 // (No external libraries. Safe to edit.)
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // 1. Mobile menu toggle
 const toggle = document.querySelector(".nav-toggle");
@@ -25,7 +24,7 @@ if (toggle && links) {
   });
 
   // Reset the menu if the window is resized up to desktop width
-  window.matchMedia("(min-width: 801px)").addEventListener("change", (e) => {
+  window.matchMedia("(min-width: 901px)").addEventListener("change", (e) => {
     if (e.matches) setMenu(false);
   });
 }
@@ -137,14 +136,14 @@ if (postsList) {
 }
 
 // 3. Gently fade things in as you scroll
-const revealItems = document.querySelectorAll(".section-title, .about-text, .card, .gallery-item");
+const revealItems = document.querySelectorAll(".section-title, .about-text, .persona-text, .card, .gallery-item");
 
 if ("IntersectionObserver" in window) {
   revealItems.forEach((el) => {
     el.classList.add("reveal");
     // items in the same row pop in one after another
     const index = Array.from(el.parentElement.children).indexOf(el);
-    el.style.transitionDelay = (index % 3) * 0.12 + "s";
+    el.style.transitionDelay = (index % 3) * 0.06 + "s";
   });
 
   const observer = new IntersectionObserver(
@@ -165,18 +164,12 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((el) => observer.observe(el));
 }
 
-// 4. Scroll effects:
-//    - background and GIF move at different speeds
-//    - the blue line under the top bar grows as you scroll
-const hero = document.querySelector(".hero");
+// 4. Scroll effect: the blue line under the top bar grows as you scroll
 const progressLine = document.querySelector(".scroll-progress");
 let ticking = false;
 
 function onScroll() {
   const y = window.scrollY;
-  if (hero && !reduceMotion) {
-    hero.style.setProperty("--scroll", String(Math.min(y, hero.offsetHeight)));
-  }
   if (progressLine) {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progressLine.style.setProperty("--progress", max > 0 ? String(y / max) : "0");
@@ -191,15 +184,8 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 onScroll();
 
-// 5. Sound
-//    - Click & hover sound effects are always on (they work on every device).
-//    - Background music starts OFF; the button in the corner turns ONLY the music on/off,
-//      and the choice is remembered for next time.
-const music = document.getElementById("bg-music");
-const soundButton = document.getElementById("sound-toggle");
-const MUSIC_VOLUME = 0.35;    // 0 = silent, 1 = full volume
+// 5. Sound effects for clicks and hovers (made in code, no sound files needed)
 const SFX_ON = true;          // set to false to turn off all click/hover sounds
-let soundOn = false;          // music on/off
 let audioCtx = null;
 
 // Browsers only allow sound after the first click/tap/key press,
@@ -212,15 +198,6 @@ function unlockAudio() {
 }
 window.addEventListener("pointerdown", unlockAudio);
 window.addEventListener("keydown", unlockAudio);
-
-function loadSoundSetting() {
-  try { return localStorage.getItem("pickledayo-sound") === "on"; }
-  catch (e) { return false; }
-}
-function saveSoundSetting(on) {
-  try { localStorage.setItem("pickledayo-sound", on ? "on" : "off"); }
-  catch (e) { /* storage blocked — ignore */ }
-}
 
 // Sound effects are made with the Web Audio API, so no sound files are needed.
 function playBlip(type) {
@@ -251,40 +228,6 @@ function playBlip(type) {
 
   osc.connect(gain);
   gain.connect(audioCtx.destination);
-}
-
-function playMusic() {
-  if (!music) return;
-  music.volume = MUSIC_VOLUME;
-  // Browsers only allow music after a click/tap; if the file is missing, nothing breaks.
-  music.play().catch(() => {});
-}
-
-function setSound(on) {
-  soundOn = on;
-  saveSoundSetting(on);
-  if (soundButton) {
-    soundButton.setAttribute("aria-pressed", String(on));
-    soundButton.setAttribute("aria-label", on ? "Turn music off" : "Turn music on");
-  }
-  if (on) playMusic();
-  else if (music) music.pause();
-}
-
-if (soundButton) {
-  soundButton.addEventListener("click", () => setSound(!soundOn));
-}
-
-// If sound was ON last visit, turn it back on at the first click/tap
-// (browsers block music until the visitor interacts with the page).
-if (loadSoundSetting()) {
-  const resume = () => {
-    if (!soundOn) setSound(true);
-    window.removeEventListener("pointerdown", resume);
-    window.removeEventListener("keydown", resume);
-  };
-  window.addEventListener("pointerdown", resume);
-  window.addEventListener("keydown", resume);
 }
 
 // Hover sounds on buttons, links and cards (mouse only, not too often)
@@ -358,6 +301,13 @@ if (window.matchMedia("(hover: hover)").matches) {
   }, { passive: true });
 }
 
-// 7. Current year in the footer
+// 7. Optional pictures (like dayo_char_bg): if the file isn't there yet, hide it instead of showing a broken image
+document.querySelectorAll("img[data-optional]").forEach((img) => {
+  const hide = () => { img.hidden = true; };
+  if (img.complete && img.naturalWidth === 0) hide();
+  img.addEventListener("error", hide);
+});
+
+// 8. Current year in the footer
 const year = document.getElementById("year");
 if (year) year.textContent = String(new Date().getFullYear());

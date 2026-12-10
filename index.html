@@ -112,6 +112,13 @@
       </div>
     </section>
 
+    <!-- ========== BANNER ==========
+      To change it, replace banner.jpg (next to this file; a wide picture works best).
+    -->
+    <div class="banner">
+      <img src="banner.jpg" width="3420" height="1080" alt="Dayo with a crowd of characters">
+    </div>
+
     <!-- ========== ABOUT ME ========== -->
     <section id="about" class="section about">
       <!--
@@ -119,9 +126,7 @@
         Replace the placeholder <div> below with your own picture, for example:
         <img class="about-photo" src="images/me.jpg" alt="Photo of me">
       -->
-      <div class="about-photo slot">
-         <img class="about-photo" src="images/me.png" alt="Photo of me">
-      </div>
+      <img class="about-photo" src="images/me.png" alt="Photo of me">
 
       <div class="about-text">
         <h2 class="section-title">About Me</h2>
@@ -134,6 +139,29 @@
           <li>Visual design</li>
           <li>Storytelling</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ========== MY PERSONA ========== -->
+    <section id="persona" class="persona-band">
+      <div class="persona">
+      <div class="persona-text">
+        <h2 class="section-title">my virtual assistant!!!</h2>
+        <!--
+          WRITE ABOUT YOUR PERSONA HERE
+          Replace the paragraph below with your own text.
+          For more paragraphs, add more <p>…</p> lines.
+        -->
+        <p>Meet "Dayo"! She is a fennec fox who loves to explore and express joy! She is a wonderful companion who'se ANOYING and EVIL, oops! but never the less! She's the funnest you could befriend along!</p>
+      </div>
+      <div class="persona-figure">
+        <!--
+          Background behind the character: put your picture next to index.html
+          named dayo_char_bg.png (if it's a .jpg, change the name below to dayo_char_bg.jpg).
+        -->
+        <img class="persona-bg" src="dayo_char_bg.png" alt="" loading="lazy" data-optional>
+        <img class="persona-img" src="dayo_char.png" width="1000" height="1414" alt="Dayo, my persona" loading="lazy">
+      </div>
       </div>
     </section>
 
@@ -235,19 +263,6 @@
       <p class="footer-note">© <span id="year"></span> PickleDayo Workshop · made with snacks and patience</p>
     </div>
   </footer>
-
-  <!--
-    BACKGROUND MUSIC
-    Put your music file at  music/background.mp3  (a "music" folder next to index.html),
-    or change the src below to match your file name.
-  -->
-  <audio id="bg-music" src="music/background.mp3" loop preload="none"></audio>
-
-  <!-- Music on/off button (background music only). Starts OFF. -->
-  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn music on">
-    <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  </button>
 
   <script src="posts.js"></script>
   <script src="script.js"></script>

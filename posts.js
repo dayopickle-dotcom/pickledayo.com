@@ -50,7 +50,7 @@ addPost({
 
 addPost({
   date:  "2026-11-03",
-  title: "Sample Post With an Image",
+  title: "Test Media!",
   image: "images/hi.jpg",
   text: `
     hi! nothing.just checking!
@@ -58,5 +58,15 @@ addPost({
     hi?
 
     bro im just tesing >:(
+  `
+});
+
+addPost({
+  date:  "2026-12-10",
+  title: "hi how are you?",
+  text: `
+  so far, i'm enjoying this website alone itself... thanks for tuning in!
+
+    uhh why you read more?.
   `
 });
