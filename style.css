@@ -530,7 +530,8 @@ img { max-width: 100%; display: block; }
    bottom edge and fades out softly at the feet. */
 .persona-band {
   position: relative;
-  margin-top: clamp(2rem, 5vw, 4rem);
+  max-width: var(--wide-width);   /* doesn't stretch on very wide screens / zoomed out */
+  margin: clamp(2rem, 5vw, 4rem) auto 0;
 }
 /* cardboard texture that fades in at the top and out at the bottom */
 .persona-band::before {
@@ -540,8 +541,15 @@ img { max-width: 100%; display: block; }
   z-index: 0;
   background-color: #efe7d2;                               /* warm cardboard */
   background-image: var(--tex-fibre), var(--tex-grain), var(--tex-card);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-          mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  /* fades in/out at the top and bottom, and softly at the left and right ends */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+          mask-composite: intersect;
   pointer-events: none;
 }
 .persona {
